@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-3.1.1-config-defaults
+  namespace: ${releaseNamespace}
+data:
+  values.yaml: |
+    # Name the operator resources after the application. Without this, Flux names the
+    # Helm release "<namespace>-<name>" and the resources get that prefix.
+    fullnameOverride: ${releaseName}
+    # The operator watches only its own namespace. For cluster-wide mode, set
+    # watchAllNamespaces: true, or watchNamespace: "ns-a,ns-b" for a list of namespaces.
+    watchAllNamespaces: false
