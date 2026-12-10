@@ -1,0 +1,45 @@
+---
+schema: catalog.nkp.nutanix.com/v1/application-metadata
+displayName: "Percona Distribution for PostgreSQL Cluster"
+description: "PostgreSQL cluster managed by the Percona Operator for PostgreSQL"
+category:
+  - database
+licensing:
+  - Starter
+  - Pro
+  - Ultimate
+type: preferred-partner
+scope:
+  - workspace
+  - project
+allowMultipleInstances: false
+dependsOn:
+  - type: Application
+    name: percona-pg-operator
+    optional: false
+nkpVersionSupport: ">=2.18"
+supportLink: "https://forums.percona.com/c/postgresql/percona-kubernetes-operator-for-postgresql/68"
+overview: |-
+  ## Overview
+
+  Deploys a PostgreSQL cluster (`PerconaPGCluster`) built on Percona Distribution for PostgreSQL and managed by the Percona Operator for PostgreSQL.
+
+  ## Requirements
+
+  This application depends on the **Percona Operator for PostgreSQL** application (`percona-pg-operator`). Install the operator first, in the same workspace or project as this application.
+
+  ## Default Cluster
+
+  - 3 PostgreSQL instances (one primary and two replicas) with Patroni for automatic failover.
+  - 3 PgBouncer pods for connection pooling.
+  - pgBackRest with a repository on a persistent volume for backups.
+
+  Change the topology, storage, backups and other settings in the custom values.
+
+  ## More Information
+
+  - **Documentation:** [Percona Operator for PostgreSQL](https://docs.percona.com/percona-operator-for-postgresql/latest/)
+  - **Helm parameters:** [pg-db chart](https://github.com/percona/percona-helm-charts/blob/pg-db-3.1.1/charts/pg-db/README.md#installing-the-chart)
+  - **Support & Community:** [Percona Forums](https://forums.percona.com/c/postgresql/percona-kubernetes-operator-for-postgresql/68)
+icon: PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMTIiIGRhdGEtbmFtZT0iTGF5ZXIgMTIiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgd2lkdGg9IjI1MCIgdmlld0JveD0iMCAwIDExMjMuNTEgMTEyMy41MSI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogIzJhYTZkZjsKICAgICAgfQogICAgPC9zdHlsZT4KICA8L2RlZnM+CiAgPGcgaWQ9IkJhY2tncm91bmQiPgogICAgPGc+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTEwNzkuNzksMTAxMC44OUg0My43MUw1NjEuNzUsMTEzLjYybDUxOC4wNCw4OTcuMjdaTTcyLjAzLDk5NC41NGg5NzkuNDRMNTYxLjc1LDE0Ni4zMiw3Mi4wMyw5OTQuNTRaIi8+CiAgICAgIDxnPgogICAgICAgIDxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTI4NS40Niw4MTUuMzFsMzEuMDIsODIuNjNoNDUyLjU2bDY4LjU4LTgyLjYzSDI4NS40NloiLz4KICAgICAgICA8cG9seWxpbmUgY2xhc3M9ImNscy0xIiBwb2ludHM9IjMzOC41OCA3ODYuMjQgNDg1LjI0IDUyOC41MiA1MDQuNzggNTYyLjI2IDM3Ni45MyA3ODYuMjQiLz4KICAgICAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEiIHBvaW50cz0iNjA3LjExIDcwNi40MyA2NTMuMTkgNzg2LjI0IDgwMS4zOSA3ODYuMjQgNjA3LjExIDQ0OS43NCA0MTIuODMgNzg2LjI0IDU2MS4wMyA3ODYuMjQgNjA3LjExIDcwNi40MyIvPgogICAgICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMSIgcG9pbnRzPSI0NzEuNjUgNDQ5Ljc0IDUyMS4wOSA1MzUuMzggNTcwLjU0IDQ0OS43NCA0NzEuNjUgNDQ5Ljc0Ii8+CiAgICAgIDwvZz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPg==
+---
