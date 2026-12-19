@@ -79,7 +79,11 @@ function sync() {
     );
     cliVersions = {
       downloadUrl: String((cfg.cliDocs && cfg.cliDocs.downloadUrl) || ''),
-      defaultMinor: String((cfg.cliDocs && cfg.cliDocs.defaultMinor) || nkp.nkpVersionFloor),
+      defaultMinor: String(
+        (cfg.cliDocs && cfg.cliDocs.defaultMinor) ||
+          nkp.maxGaNkpVersion ||
+          nkp.nkpVersionFloor,
+      ),
       minors: [],
     };
   }

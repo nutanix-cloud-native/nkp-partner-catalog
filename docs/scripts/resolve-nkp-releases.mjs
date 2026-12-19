@@ -25,10 +25,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DOCS_ROOT = path.resolve(__dirname, '..');
 const {
   loadConfigYaml,
-  applicationsFromConfig,
   NKP_RELEASES_CACHE,
   nextMinor,
   compareMinor,
+  highestGaFromMinors,
+  maxGaOverrideFromConfig,
 } = require('./docs-config.cjs');
 
 const MAX_PATCH_SCAN = 30;
@@ -177,15 +178,17 @@ function main() {
 
 function run(args) {
   const cfg = loadConfigYaml();
-  const apps = applicationsFromConfig(cfg);
-  const catalogFloor = apps.nkpVersionFloor;
+  const apps = cfg.applications || {};
+  if (!apps.nkpVersionFloor) {
+    throw new Error('config.yaml applications.nkpVersionFloor is required');
+  }
+  const catalogFloor = String(apps.nkpVersionFloor);
   const cliFloor = String(
     (cfg.cliDocs && cfg.cliDocs.nkpVersionFloor) || catalogFloor,
   );
   // Probe from the older floor so CLI can cover history; Platform filters later.
   const floor =
     compareMinor(cliFloor, catalogFloor) <= 0 ? cliFloor : catalogFloor;
-  const maxGa = apps.maxGaNkpVersion;
   const downloadTemplate = String(
     (cfg.cliDocs && cfg.cliDocs.downloadUrl) || '',
   ).trim();
@@ -228,11 +231,27 @@ function run(args) {
     );
   }
 
+  const highestGa = highestGaFromMinors(minors);
+  const maxGaOverride = maxGaOverrideFromConfig(cfg);
+  const maxGa = maxGaOverride || highestGa || catalogFloor;
+  if (!highestGa) {
+    console.warn(
+      `WARN: no GA (non-pre) tags found; effective maxGa=${maxGa}`,
+    );
+  } else {
+    console.log(
+      `Highest GA minor: ${highestGa}` +
+        (maxGaOverride ? ` (override maxGa=${maxGaOverride})` : ''),
+    );
+  }
+
   const payload = {
     floor,
     cliFloor,
     catalogFloor,
+    highestGa,
     maxGa,
+    ...(maxGaOverride ? {maxGaOverride} : {}),
     minors,
     generatedAt: new Date().toISOString(),
   };
@@ -247,7 +266,7 @@ function run(args) {
   console.log(
     `Wrote ${path.relative(DOCS_ROOT, NKP_RELEASES_CACHE)} — ${minors.length} minor(s): ${minors
       .map((m) => `${m.minor}@${m.latest}`)
-      .join(', ')}`,
+      .join(', ')} (highestGa ${highestGa || 'none'}, maxGa ${maxGa})`,
   );
 }
 

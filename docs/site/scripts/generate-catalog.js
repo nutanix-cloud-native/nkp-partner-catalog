@@ -38,7 +38,9 @@ function syncApplicationsConfig() {
   fs.writeFileSync(NKP_VERSION_JSON, `${JSON.stringify(out, null, 2)}\n`);
   console.log(
     `Synced applications NKP filter → ${path.relative(DOCS_ROOT, NKP_VERSION_JSON)} ` +
-      `(floor ${out.nkpVersionFloor}, max GA ${out.maxGaNkpVersion}, known ${out.knownNkpVersions.join(',')})`,
+      `(floor ${out.nkpVersionFloor}, max GA ${out.maxGaNkpVersion}` +
+      (out.highestGaNkpVersion ? `, highest GA ${out.highestGaNkpVersion}` : '') +
+      `, known ${out.knownNkpVersions.join(',')})`,
   );
   return out;
 }
@@ -356,6 +358,8 @@ function sourcePathFor(sourceId, root, repoOverrides) {
 }
 
 function loadNkpVersions(partnerRepoPath) {
+  // Resolved cache may include CLI-only minors below applications.nkpVersionFloor;
+  // gaNkpVersions clamps to [floor, maxGa].
   const resolved = loadResolvedNkpReleases();
   if (resolved && resolved.minors.length) {
     return gaNkpVersions(resolved.minors.map((m) => m.minor));
