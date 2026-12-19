@@ -53,22 +53,68 @@ function vTag(latest) {
   return t.startsWith('v') ? t : `v${t}`;
 }
 
+/** True when latest is a GA patch tag (no pre-release suffix). */
+function isGaLatest(latest) {
+  const t = String(latest || '')
+    .trim()
+    .replace(/^v/i, '');
+  return /^\d+\.\d+\.\d+$/.test(t);
+}
+
+/**
+ * Highest MAJOR.MINOR whose probed latest is GA (no -dev / pre suffix).
+ * Empty string if none.
+ */
+function highestGaFromMinors(minors) {
+  let best = '';
+  for (const m of minors || []) {
+    if (!m || !isGaLatest(m.latest)) continue;
+    const minor = String(m.minor);
+    if (!best || compareMinor(minor, best) > 0) best = minor;
+  }
+  return best;
+}
+
+function maxGaOverrideFromConfig(cfg) {
+  if (cfg && cfg.applications && cfg.applications.maxGaNkpVersion != null) {
+    throw new Error(
+      'config.yaml applications.maxGaNkpVersion moved to top-level maxGaNkpVersion (optional; omit to auto-detect highest GA)',
+    );
+  }
+  const env =
+    typeof process !== 'undefined' &&
+    process.env &&
+    process.env.MAX_GA_NKP_VERSION
+      ? String(process.env.MAX_GA_NKP_VERSION).trim()
+      : '';
+  if (env) return env;
+  const raw = cfg && cfg.maxGaNkpVersion;
+  if (raw == null || raw === '') return '';
+  return String(raw).trim();
+}
+
 /**
  * Load probed NKP releases (gitignored). Returns null if missing.
- * Shape: { floor, maxGa, minors: [{ minor, latest }], generatedAt? }
+ * Shape: { floor, maxGa, highestGa, minors: [{ minor, latest }], generatedAt? }
  */
 function loadResolvedNkpReleases() {
   if (!fs.existsSync(NKP_RELEASES_CACHE)) return null;
   try {
     const data = JSON.parse(fs.readFileSync(NKP_RELEASES_CACHE, 'utf8'));
     if (!data || !Array.isArray(data.minors) || data.minors.length === 0) return null;
+    const minors = data.minors.map((m) => ({
+      minor: String(m.minor),
+      latest: String(m.latest),
+    }));
+    const highestGa =
+      (data.highestGa && String(data.highestGa)) ||
+      highestGaFromMinors(minors) ||
+      '';
     return {
       floor: data.floor ? String(data.floor) : '',
       maxGa: data.maxGa ? String(data.maxGa) : '',
-      minors: data.minors.map((m) => ({
-        minor: String(m.minor),
-        latest: String(m.latest),
-      })),
+      highestGa,
+      minors,
       generatedAt: data.generatedAt || '',
     };
   } catch {
@@ -84,16 +130,23 @@ function requireResolvedNkpReleases() {
   );
 }
 
+/**
+ * applications.nkpVersionFloor required.
+ * Top-level maxGaNkpVersion (or MAX_GA_NKP_VERSION env) optional override;
+ * else highest probed GA minor from .cache/nkp-releases.json; else floor.
+ */
 function applicationsFromConfig(cfg) {
   const a = cfg && cfg.applications;
-  if (!a || !a.nkpVersionFloor || !a.maxGaNkpVersion) {
-    throw new Error(
-      'config.yaml applications.nkpVersionFloor/maxGaNkpVersion required',
-    );
+  if (!a || !a.nkpVersionFloor) {
+    throw new Error('config.yaml applications.nkpVersionFloor required');
   }
   const floor = String(a.nkpVersionFloor);
-  const maxGa = String(a.maxGaNkpVersion);
+  const override = maxGaOverrideFromConfig(cfg);
   const resolved = loadResolvedNkpReleases();
+  const highestGa =
+    (resolved && (resolved.highestGa || highestGaFromMinors(resolved.minors))) ||
+    '';
+  const maxGa = override || highestGa || floor;
   let knownNkpVersions = (a.knownNkpVersions || []).map(String);
   if (resolved && resolved.minors.length) {
     // Catalog only lists minors at/above the applications floor (CLI may be older).
@@ -109,6 +162,7 @@ function applicationsFromConfig(cfg) {
   return {
     nkpVersionFloor: floor,
     maxGaNkpVersion: maxGa,
+    highestGaNkpVersion: highestGa || '',
     knownNkpVersions,
   };
 }
@@ -387,12 +441,17 @@ function cliVersionsFromConfig(cfg) {
     throw new Error('resolved NKP releases produced no CLI minors');
   }
 
-  let defaultMinor = cli.defaultMinor
-    ? String(cli.defaultMinor)
-    : minors.filter((m) => !m.unlisted).slice(-1)[0]?.minor;
+  // Prefer explicit cliDocs.defaultMinor; otherwise effective maxGaNkpVersion
+  // when that minor is public; else highest listed public minor.
+  let defaultMinor = cli.defaultMinor ? String(cli.defaultMinor) : '';
   if (!defaultMinor || !minors.some((m) => m.minor === defaultMinor)) {
-    defaultMinor = minors.filter((m) => !m.unlisted).slice(-1)[0]?.minor
-      || minors[minors.length - 1].minor;
+    const listed = minors.filter((m) => !m.unlisted);
+    if (listed.some((m) => m.minor === maxGa)) {
+      defaultMinor = maxGa;
+    } else {
+      defaultMinor =
+        listed.slice(-1)[0]?.minor || minors[minors.length - 1].minor;
+    }
   }
 
   return {
@@ -472,6 +531,9 @@ module.exports = {
   loadCatalogsList,
   loadResolvedNkpReleases,
   requireResolvedNkpReleases,
+  isGaLatest,
+  highestGaFromMinors,
+  maxGaOverrideFromConfig,
   vTag,
   compareMinor,
   nextMinor,
