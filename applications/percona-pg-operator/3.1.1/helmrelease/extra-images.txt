@@ -1,0 +1,1 @@
+docker.io/percona/percona-postgresql-operator:3.1.1

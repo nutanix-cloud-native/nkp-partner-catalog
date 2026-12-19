@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-3.1.1-config-defaults
+  namespace: ${releaseNamespace}
+data:
+  values.yaml: |
+    # Name the PerconaPGCluster after the application. Without this, Flux names the
+    # Helm release "<namespace>-<name>" and the chart truncates it to 21 characters.
+    fullnameOverride: ${releaseName}
