@@ -5,8 +5,9 @@ data:
     image:
       registry: ghcr.io
       repository: traefik/traefik-hub
-      tag: "v3.21.10"
+      tag: "v3.21.16"
     hub:
+      enabled: true
       token: ""
       apimanagement:
         enabled: true
@@ -25,5 +26,5 @@ data:
       - "--entrypoints.web.http.redirections.entryPoint.scheme=https"
 kind: ConfigMap
 metadata:
-  name: ${releaseName}-3.21.10-config-defaults
+  name: ${releaseName}-3.21.16-config-defaults
   namespace: ${releaseNamespace}
