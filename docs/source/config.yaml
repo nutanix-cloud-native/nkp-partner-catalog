@@ -1,16 +1,18 @@
 # Shared docs source configuration (human-edited).
 # Add new top-level sections here as other generators need them.
 #
-# Bump NKP floor / GA ceiling, portal/site URLs, and catalog list here.
+# Bump NKP floors, portal/site URLs, and catalog list here.
 # Patch tags are NOT committed — `just resolve-nkp-releases` probes
 # downloads.d2iq.com from nkpVersionFloor upward into .cache/nkp-releases.json.
+# Highest GA is auto-detected from probed non-dev tags unless maxGaNkpVersion
+# (or MAX_GA_NKP_VERSION) overrides it.
 
 # ---------------------------------------------------------------------------
 # site — Docusaurus site identity + footer/community links
 #
 # Synced to site/src/data/site-config.json at prepare. Used by docusaurus.config.js.
 # portalDocsUrlTemplate placeholders: {version} (e.g. 2.19), {version_underscore}
-# (e.g. 2_19). Filled from applications.maxGaNkpVersion.
+# (e.g. 2_19). Filled from effective maxGaNkpVersion (auto or override).
 # ---------------------------------------------------------------------------
 site:
   title: NKP Catalog
@@ -69,16 +71,23 @@ catalogs:
         ociFromMinor: "2.19"
 
 # ---------------------------------------------------------------------------
+# maxGaNkpVersion — optional public GA ceiling (Applications filter + CLI)
+#
+# Omit to use the highest probed GA minor (CLI tag without -dev / pre suffix
+# from `just resolve-nkp-releases`). Set to force a ceiling (e.g. show a
+# pre-GA minor in Applications, or pin below auto). Env override:
+# MAX_GA_NKP_VERSION=2.20
+# ---------------------------------------------------------------------------
+# maxGaNkpVersion: "2.19"
+
+# ---------------------------------------------------------------------------
 # applications — catalog browser NKP version filter
 #
-# - nkpVersionFloor: probe start for catalog/Platform + empty nkpVersionSupport
-# - maxGaNkpVersion: highest MAJOR.MINOR in the public Applications dropdown;
-#   resolved minors above this (or with -dev tags) are CLI-unlisted by default
-# Override max at generate time: MAX_GA_NKP_VERSION=2.20 just generate-catalog
+# - nkpVersionFloor: lower bound for the public Applications dropdown; also
+#   Platform crawl start + default when metadata omits nkpVersionSupport
 # ---------------------------------------------------------------------------
 applications:
   nkpVersionFloor: "2.16"
-  maxGaNkpVersion: "2.19"
 
 # ---------------------------------------------------------------------------
 # cliDocs — NKP CLI reference generation (`just generate-cli-docs`)
@@ -87,10 +96,11 @@ applications:
 # Probe starts at the lower of cliDocs.nkpVersionFloor and applications.nkpVersionFloor.
 # Platform/catalog only consume minors >= applications.nkpVersionFloor.
 # - downloadUrl: tarball template ({version}, {os}, {arch})
-# - defaultMinor: public default in the version pills
+# - defaultMinor: optional. When omitted: effective maxGaNkpVersion if that
+#   minor is a public (non-dev) CLI pill, else the highest listed public minor.
+#   Override only to pin an older GA.
 # - minors: optional overlays only (unlisted / label / rare latest pin)
 # ---------------------------------------------------------------------------
 cliDocs:
   nkpVersionFloor: "2.12"
   downloadUrl: https://downloads.d2iq.com/dkp/v{version}/nkp_v{version}_{os}_{arch}.tar.gz
-  defaultMinor: "2.18"

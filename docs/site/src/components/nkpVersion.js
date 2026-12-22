@@ -39,8 +39,7 @@ if (!ALL_NKP_VERSIONS.length) {
 const DEFAULT_NKP_FLOOR = String(fileConfig.nkpVersionFloor);
 
 // Highest generally-available NKP major.minor shown in the catalog version filter.
-// Pre-GA entries may still exist in .release/stable.yaml; bump maxGaNkpVersion in
-// docs/source/config.yaml when a version GAs. Env overrides the file value.
+// Synced from probe (highest GA) or top-level maxGaNkpVersion / MAX_GA_NKP_VERSION.
 const MAX_GA_NKP_VERSION =
   (typeof process !== 'undefined' && process.env && process.env.MAX_GA_NKP_VERSION) ||
   String(fileConfig.maxGaNkpVersion);
@@ -207,11 +206,14 @@ function matchesNkpVersion(range, selected) {
   return true;
 }
 
+/** Public Applications filter: minors in [nkpVersionFloor, maxGaNkpVersion]. */
 function gaNkpVersions(versions) {
+  const floor = toMinor(DEFAULT_NKP_FLOOR);
   const max = toMinor(MAX_GA_NKP_VERSION);
   const list = (versions && versions.length) ? versions : ALL_NKP_VERSIONS;
   return [...new Set(list.map(toMinor).filter(Boolean))]
-    .filter(v => !max || compareMinor(v, max) <= 0)
+    .filter((v) => !floor || compareMinor(v, floor) >= 0)
+    .filter((v) => !max || compareMinor(v, max) <= 0)
     .sort(compareMinor);
 }
 
