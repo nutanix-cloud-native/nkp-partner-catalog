@@ -1,0 +1,14 @@
+# The Hub's sign-in client in NKP's Dex, so people sign in to the Hub with
+# their NKP account. The Hub chart generates the client secret
+# (auth.oidc.clientSecretGenerate) in the Secret named here.
+apiVersion: dex.mesosphere.io/v1alpha1
+kind: Client
+metadata:
+  name: ${releaseName}
+  namespace: ${releaseNamespace}
+spec:
+  displayName: Radar Hub
+  clientSecretRef:
+    name: radar-hub-oidc-client
+  redirectURIs:
+    - https://${ingressAddress}/radar-hub/api/auth/oidc/callback

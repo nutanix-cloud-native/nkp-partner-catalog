@@ -1,0 +1,13 @@
+# NKP's Launch button for Radar Hub in the workspace's Applications tab.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${releaseName}-dashboard-info
+  namespace: ${releaseNamespace}
+  labels:
+    kommander.d2iq.io/application: ${releaseName}
+data:
+  name: Radar Hub
+  dashboardLink: /radar-hub/
+  docsLink: https://radarhq.io/docs/cloud/self-hosted
+  version: 1.18.2

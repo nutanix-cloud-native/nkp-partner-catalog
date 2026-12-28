@@ -1,0 +1,63 @@
+schema: catalog.nkp.nutanix.com/v1/application-metadata
+displayName: Radar Hub
+description: "See what's failing across all your NKP clusters and why, with alerts, AI investigations and one MCP endpoint for AI agents. Free to start."
+category:
+  - monitoring
+type: preferred-partner
+scope:
+  - workspace
+allowMultipleInstances: false
+licensing:
+  - Pro
+  - Ultimate
+nkpVersionSupport: ">=2.18"
+supportLink: https://radarhq.io/support
+icon: PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CiAgPGRlZnM+CiAgICA8IS0tIERhcmsgZW1lcmFsZCBiYWNrZ3JvdW5kIGdyYWRpZW50IC0tPgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJiZ0h1YiIgY3g9IjUwJSIgY3k9IjUwJSIgcj0iNTAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzA3MjkyMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjcwJSIgc3RvcC1jb2xvcj0iIzAzMTgwZiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwMTBhMDYiLz4KICAgIDwvcmFkaWFsR3JhZGllbnQ+CgogICAgPCEtLSBTd2VlcCB0cmFpbCBncmFkaWVudCwgZW1lcmFsZCAtLT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3dlZXBHbG93SHViIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCIgZ3JhZGllbnRUcmFuc2Zvcm09InJvdGF0ZSgtNDUsIDAuNSwgMC41KSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMxMGI5ODEiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjYwJSIgc3RvcC1jb2xvcj0iIzEwYjk4MSIgc3RvcC1vcGFjaXR5PSIwLjIyIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2E3ZjNkMCIgc3RvcC1vcGFjaXR5PSIwLjU1Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgoKICAgIDwhLS0gUmluZyBnbG93IC0tPgogICAgPGZpbHRlciBpZD0icmluZ0dsb3dIdWIiIHg9Ii0yMCUiIHk9Ii0yMCUiIHdpZHRoPSIxNDAlIiBoZWlnaHQ9IjE0MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIxLjUiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz4KICAgICAgPC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CgogICAgPCEtLSBEb3QgZ2xvdyAtLT4KICAgIDxmaWx0ZXIgaWQ9ImRvdEdsb3dIdWIiIHg9Ii0xMDAlIiB5PSItMTAwJSIgd2lkdGg9IjMwMCUiIGhlaWdodD0iMzAwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjIuNSIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZU1lcmdlPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iYmx1ciIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KCiAgICA8IS0tIFN3ZWVwIGxpbmUgZ2xvdyAtLT4KICAgIDxmaWx0ZXIgaWQ9ImxpbmVHbG93SHViIiB4PSItNTAlIiB5PSItNTAlIiB3aWR0aD0iMjAwJSIgaGVpZ2h0PSIyMDAlIj4KICAgICAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMyIgcmVzdWx0PSJibHVyIi8+CiAgICAgIDxmZU1lcmdlPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iYmx1ciIvPgogICAgICAgIDxmZU1lcmdlTm9kZSBpbj0iU291cmNlR3JhcGhpYyIvPgogICAgICA8L2ZlTWVyZ2U+CiAgICA8L2ZpbHRlcj4KCiAgICA8IS0tIE91dGVyIHJpbmcgZ2xvdyAtLT4KICAgIDxmaWx0ZXIgaWQ9Im91dGVyR2xvd0h1YiIgeD0iLTEwJSIgeT0iLTEwJSIgd2lkdGg9IjEyMCUiIGhlaWdodD0iMTIwJSI+CiAgICAgIDxmZUdhdXNzaWFuQmx1ciBzdGREZXZpYXRpb249IjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz4KICAgICAgPC9mZU1lcmdlPgogICAgPC9maWx0ZXI+CgogICAgPGNsaXBQYXRoIGlkPSJyYWRhckNsaXBIdWIiPgogICAgICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjExOCIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDwhLS0gQmFja2dyb3VuZCAtLT4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjEyOCIgZmlsbD0iIzAxMGEwNiIvPgogIDxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTE4IiBmaWxsPSJ1cmwoI2JnSHViKSIvPgoKICA8IS0tIE91dGVyIHJpbmcgLS0+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzM0ZDM5OSIgc3Ryb2tlLXdpZHRoPSIzLjUiIGZpbHRlcj0idXJsKCNvdXRlckdsb3dIdWIpIiBvcGFjaXR5PSIwLjkiLz4KCiAgPCEtLSBDb25jZW50cmljIHJpbmdzIC0tPgogIDxnIGZpbHRlcj0idXJsKCNyaW5nR2xvd0h1YikiIG9wYWNpdHk9IjAuNiI+CiAgICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjkwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjYyIiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjM0IiBmaWxsPSJub25lIiBzdHJva2U9IiMwNTk2NjkiIHN0cm9rZS13aWR0aD0iMS4yIi8+CiAgPC9nPgoKICA8IS0tIENyb3NzaGFpcnMgLS0+CiAgPGcgb3BhY2l0eT0iMC4xNSIgc3Ryb2tlPSIjMzRkMzk5IiBzdHJva2Utd2lkdGg9IjAuNSI+CiAgICA8bGluZSB4MT0iMTI4IiB5MT0iMTAiIHgyPSIxMjgiIHkyPSIyNDYiLz4KICAgIDxsaW5lIHgxPSIxMCIgeTE9IjEyOCIgeDI9IjI0NiIgeTI9IjEyOCIvPgogIDwvZz4KCiAgPCEtLSBTd2VlcCB0cmFpbCAtLT4KICA8ZyBjbGlwLXBhdGg9InVybCgjcmFkYXJDbGlwSHViKSI+CiAgICA8cGF0aCBkPSJNMTI4LDEyOCBMMTI4LDEwIEExMTgsMTE4IDAgMCwxIDIxMS41LDQ0LjUgWiIgZmlsbD0idXJsKCNzd2VlcEdsb3dIdWIpIiBvcGFjaXR5PSIwLjc1Ii8+CiAgICA8cGF0aCBkPSJNMTI4LDEyOCBMMjExLjUsNDQuNSBBMTE4LDExOCAwIDAsMSAyNDAsOTUgWiIgZmlsbD0iIzEwYjk4MSIgb3BhY2l0eT0iMC4wNiIvPgogIDwvZz4KCiAgPCEtLSBTd2VlcCBsaW5lIC0tPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxMjgiIHgyPSIyMTEiIHkyPSI0NSIgc3Ryb2tlPSIjYTdmM2QwIiBzdHJva2Utd2lkdGg9IjIiIGZpbHRlcj0idXJsKCNsaW5lR2xvd0h1YikiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIxMjgiIHkxPSIxMjgiIHgyPSIyMTEiIHkyPSI0NSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjEiIG9wYWNpdHk9IjAuOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CgogIDwhLS0gUmFkYXIgYmxpcHMgLS0+CiAgPGcgZmlsdGVyPSJ1cmwoI2RvdEdsb3dIdWIpIj4KICAgIDxjaXJjbGUgY3g9IjE1NSIgY3k9IjY4IiByPSI0IiBmaWxsPSIjZmZmZmZmIiBvcGFjaXR5PSIwLjk1Ii8+CiAgICA8Y2lyY2xlIGN4PSIxNzgiIGN5PSIxMDgiIHI9IjMuNSIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iMC45Ii8+CiAgICA8Y2lyY2xlIGN4PSI5OCIgY3k9Ijg1IiByPSIzIiBmaWxsPSIjZWNmZGY1IiBvcGFjaXR5PSIwLjciLz4KICAgIDxjaXJjbGUgY3g9Ijg1IiBjeT0iMTU1IiByPSIzLjUiIGZpbGw9IiNlY2ZkZjUiIG9wYWNpdHk9IjAuNjUiLz4KICAgIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjE3NSIgcj0iMyIgZmlsbD0iI2VjZmRmNSIgb3BhY2l0eT0iMC42Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDgiIGN5PSIxOTUiIHI9IjMuNSIgZmlsbD0iI2VjZmRmNSIgb3BhY2l0eT0iMC41Ii8+CiAgPC9nPgoKICA8IS0tIENlbnRlciBkb3QgLS0+CiAgPGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIzIiBmaWxsPSIjNmVlN2I3IiBmaWx0ZXI9InVybCgjZG90R2xvd0h1YikiIG9wYWNpdHk9IjAuOSIvPgo8L3N2Zz4K
+overview: |
+  ## Overview
+
+  Radar Hub is the Kubernetes UI for all your NKP clusters, for humans and AI agents. It shows what is failing and why, how resources connect, what changed and when, and the traffic between services, in each cluster and across all of them.
+
+  In NKP, Radar Hub is set up for you:
+
+  - Integrated with NKP sign-in for SSO access, and each person's NKP roles decide what they can see and change.
+  - Every cluster NKP manages is added automatically.
+  - Works with what NKP already runs, including Cilium Hubble, Flux, Prometheus, cert-manager, Velero and OpenCost.
+
+  ## Key Features
+
+  Across all your clusters:
+
+  - **Every cluster in one view:** issues, checks, certificates and search, and a side-by-side diff when two clusters disagree.
+  - **One alert per failure:** related failures are grouped, so a crash-looping deployment is one alert, not one per pod. Sent to Slack or any webhook.
+  - **AI investigations:** a root cause with evidence, run automatically on the alerts you choose or on demand.
+  - **One MCP endpoint for your agents:** Claude Code, Codex, Cursor and other agents query all your clusters at once.
+  - **Your team:** one dashboard for the whole team, and any view shared with just a link.
+  - **History:** events and resource changes, with a diff of each change, kept long after Kubernetes deletes them, even after the pods involved are gone.
+
+  In every cluster:
+
+  - **Find and fix failures:** failing workloads folded to their cause, with the resources each one affects, then the logs, events, YAML and related resources one click away.
+  - **Live topology:** how workloads, Services and Ingresses connect, updated as the cluster changes.
+  - **Network traffic from Hubble:** which services talk to each other, read from NKP's built-in Cilium Hubble.
+  - **Helm and Flux:** Helm release values, history and diffs between revisions, Flux sync state and drift, and Argo CD if you run it.
+  - **Metrics, cost and backups:** workload CPU, memory and throttling from NKP's Prometheus, cost and rightsizing from OpenCost, and Velero backups and restores.
+  - **Certificates:** cert-manager Certificates and Issuers, and whether each one is ready.
+  - **[Checks](https://radarhq.io/docs/features/cluster-audit):** best-practice checks for security, reliability and efficiency, labeled with NSA/CISA and CIS, an [upgrade impact](https://radarhq.io/docs/features/upgrade-impact) report before you move to a new Kubernetes version, and [who can do what](https://radarhq.io/docs/features/access-control) through RBAC.
+
+  ## Security
+
+  - **Runs on your management cluster**, with its own database.
+  - **[Audit log](https://radarhq.io/docs/cloud/audit-log)** of sign-ins, access changes, pod terminal sessions and AI tool calls, exportable as JSON or CSV.
+  - **Built on open source:** [Radar](https://github.com/skyhook-io/radar), Apache 2.0.
+
+  ## Support
+
+  Email support@radarhq.io, or see [Radar support](https://radarhq.io/support).
+
+  ## More Information
+
+  - [Radar Hub documentation](https://radarhq.io/docs/cloud/self-hosted)
+  - [Pricing](https://radarhq.io/pricing)
+  - [Radar documentation](https://radarhq.io/docs)
+  - [Radar community](https://radarhq.io/community)
