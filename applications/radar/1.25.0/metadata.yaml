@@ -53,7 +53,7 @@ overview: |
 
   **[Connect your NKP clusters to Radar Cloud](https://app.radarhq.io/partners/nutanix?utm_source=nutanix&utm_medium=marketplace&utm_campaign=nkp-catalog)**
 
-  Radar Cloud has a free plan that needs no credit card, and paid plans start with a free trial. See [Radar Cloud pricing](https://radarhq.io/pricing).
+  Radar Cloud is free for up to 64 vCPU per company, with no credit card. See [Radar Cloud pricing](https://radarhq.io/pricing).
 
   The connect page creates an enrollment key and gives you the settings to paste into the workspace configuration for Radar (see "Connecting to Radar Cloud" below). Connected clusters open an outbound connection to Radar Cloud, and you open them from Radar Cloud. `/radar` then shows a link to Radar Cloud. No outbound access, or an air-gapped site? Run [Radar Cloud on your own infrastructure](https://radarhq.io/docs/cloud/self-hosted), [air-gapped](https://radarhq.io/docs/cloud/self-hosted/install#air-gapped-install) if needed.
 
