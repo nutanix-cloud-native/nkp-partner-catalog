@@ -26,7 +26,10 @@ spec:
     remediation:
       retries: 30
   interval: 15s
-  targetNamespace: ${releaseNamespace}
+  # Radar gets a namespace of its own. Connected to Radar Cloud, it refuses
+  # changes, shells, port-forwards and Secret reads in the namespace it runs in,
+  # which would otherwise cover the workspace's other applications.
+  targetNamespace: radar
   upgrade:
     remediation:
       retries: 30

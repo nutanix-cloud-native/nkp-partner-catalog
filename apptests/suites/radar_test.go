@@ -179,10 +179,14 @@ var _ = Describe("radar Tests", Label("radar"), func() {
 				GinkgoWriter.Printf("HelmRelease %s/%s conditions: %v\n",
 					hr.Namespace, hr.Name, hr.Status.Conditions)
 
+				// Flux reinstalls a release whose target namespace changed, as from
+				// 1.24.1 to 1.25.1, and then reports an install, not an upgrade.
 				for _, cond := range hr.Status.Conditions {
 					if cond.Status == metav1.ConditionTrue &&
 						cond.Type == apimeta.ReadyCondition &&
-						cond.Reason == fluxhelmv2.UpgradeSucceededReason {
+						cond.ObservedGeneration == hr.Generation &&
+						(cond.Reason == fluxhelmv2.UpgradeSucceededReason ||
+							cond.Reason == fluxhelmv2.InstallSucceededReason) {
 						GinkgoWriter.Printf("HelmRelease upgrade succeeded!\n")
 						return nil
 					}
