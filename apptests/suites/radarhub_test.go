@@ -35,6 +35,8 @@ import (
 
 const (
 	radarHubAppName = "radar-hub"
+	// The namespace the application creates for the Hub.
+	radarHubNamespace = "radar-hub"
 
 	// The Dex that stands in for NKP's Dex, and the address the Hub reaches it at.
 	// On NKP, Dex is served under /dex on the address in ${ingressAddress}, so the
@@ -260,7 +262,7 @@ func expectRadarHubCondition(apiVersion, kind, namespace, name, condition string
 // provider. The Hub does not start when that file holds no certificate.
 func radarHubUsesCAFile() (bool, error) {
 	deploy := &appsv1.Deployment{}
-	key := ctrlClient.ObjectKey{Namespace: catalog.DefaultNamespace, Name: radarHubAppName + "-hub"}
+	key := ctrlClient.ObjectKey{Namespace: radarHubNamespace, Name: radarHubAppName + "-hub"}
 	if err := k8sClient.Get(ctx, key, deploy); err != nil {
 		return false, err
 	}

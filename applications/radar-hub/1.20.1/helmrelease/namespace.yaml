@@ -1,0 +1,11 @@
+# Radar Hub's own namespace. Disabling the application keeps it, and with it the
+# Hub's database disk, so enabling it again brings the data back.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: radar-hub
+  labels:
+    # NKP adds its registry login to pods in namespaces with this label.
+    nkp.nutanix.com/inject-registry-creds: "true"
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled

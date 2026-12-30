@@ -1,7 +1,7 @@
 kind: ConfigMap
 apiVersion: v1
 metadata:
-  name: ${releaseName}-1.20.0-defaults
+  name: ${releaseName}-1.20.1-defaults
   namespace: ${releaseNamespace}
 data:
   # Source: https://github.com/skyhook-io/helm-charts/blob/main/charts/radar-hub/values.yaml
