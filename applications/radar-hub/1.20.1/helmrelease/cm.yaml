@@ -1,0 +1,63 @@
+kind: ConfigMap
+apiVersion: v1
+metadata:
+  name: ${releaseName}-1.20.1-defaults
+  namespace: ${releaseNamespace}
+data:
+  # Source: https://github.com/skyhook-io/helm-charts/blob/main/charts/radar-hub/values.yaml
+  values.yaml: |
+    # Served under /radar-hub on NKP's own address, so no hostname is needed.
+    hub:
+      publicURL: https://${ingressAddress}/radar-hub
+      # Days of timeline history kept in the Hub's database.
+      timelineRetentionDays: 30
+    # The Hub's own database. History uses up to 70% of the disk, then the
+    # oldest events go first.
+    postgres:
+      bundled:
+        persistence:
+          size: 120Gi
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 1
+            memory: 1Gi
+    ingress:
+      enabled: true
+      className: kommander-traefik
+      annotations:
+        traefik.ingress.kubernetes.io/router.entrypoints: websecure
+        traefik.ingress.kubernetes.io/router.tls: "true"
+      hosts:
+        - host: ""
+    auth:
+      oidc:
+        # People sign in with their NKP account, through NKP's Dex.
+        issuer: https://${ingressAddress}/dex
+        clientID: dex-controller-${releaseName}
+        clientSecretGenerate: true
+        callbackURL: https://${ingressAddress}/radar-hub/api/auth/oidc/callback
+        scopes: [email, profile, groups, offline_access]
+        groupsClaim: groups
+        # NKP's prefix for identity provider groups in Kubernetes RBAC.
+        k8sGroupsPrefix: "oidc:"
+        # Each cluster sees calls as the person, with their NKP sign-in, and
+        # their own Kubernetes RBAC decides what they can see and do.
+        clusterAccess: token
+        mcpOAuth:
+          enabled: true
+          server: hub
+    # The Hub runs on NKP: each cluster gets its NKP sign-in, and Radar goes to
+    # the cluster's workspace namespace behind NKP's kube-oidc-proxy, so each
+    # person's NKP access applies.
+    platform: nkp
+    # Every cluster NKP manages gets Radar installed and joins the Hub.
+    clusterAPIJoin:
+      enabled: true
+      allNamespaces: true
+      trustByDefault: true
+      radar:
+        enabled: true
+        releaseName: radar-agent

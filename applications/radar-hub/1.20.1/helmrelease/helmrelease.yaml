@@ -1,0 +1,50 @@
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: OCIRepository
+metadata:
+  name: ${releaseName}-1.20.1-chart
+  namespace: ${releaseNamespace}
+spec:
+  interval: 24h
+  ref:
+    tag: 1.20.1-rc.1
+  url: oci://ghcr.io/skyhook-io/charts/radar-hub
+  layerSelector:
+    mediaType: application/vnd.cncf.helm.chart.content.v1.tar+gzip
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: radar-hub
+  namespace: ${releaseNamespace}
+spec:
+  chartRef:
+    kind: OCIRepository
+    name: ${releaseName}-1.20.1-chart
+    namespace: ${releaseNamespace}
+  # Fixed, so the generated Secret the Dex client reads is radar-hub-oidc-client.
+  releaseName: radar-hub
+  install:
+    remediation:
+      retries: 30
+  interval: 15s
+  targetNamespace: radar-hub
+  upgrade:
+    remediation:
+      retries: 30
+  valuesFrom:
+    - kind: ConfigMap
+      name: ${releaseName}-1.20.1-defaults
+    # NKP's CA (Secret tls-root-ca, in every workspace namespace). The Hub needs
+    # it to trust NKP's Dex, and Radar on each cluster to trust the Hub's
+    # address. ca.crt is empty when NKP's certificate is publicly trusted, and
+    # then both use the public certificate authorities.
+    - kind: Secret
+      name: tls-root-ca
+      valuesKey: ca.crt
+      targetPath: auth.oidc.caBundle
+      optional: true
+    - kind: Secret
+      name: tls-root-ca
+      valuesKey: ca.crt
+      targetPath: clusterAPIJoin.radar.caBundle
+      optional: true
