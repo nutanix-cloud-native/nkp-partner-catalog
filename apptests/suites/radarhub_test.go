@@ -19,6 +19,8 @@ import (
 	apimeta "github.com/fluxcd/pkg/apis/meta"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
+	appsv1 "k8s.io/api/apps/v1"
+	corev1 "k8s.io/api/core/v1"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	ctrlClient "sigs.k8s.io/controller-runtime/pkg/client"
@@ -254,6 +256,24 @@ func expectRadarHubCondition(apiVersion, kind, namespace, name, condition string
 	}).WithPolling(catalog.PollInterval).WithTimeout(5 * time.Minute).Should(Succeed())
 }
 
+// radarHubUsesCAFile reports whether the Hub is given a CA file for its sign-in
+// provider. The Hub does not start when that file holds no certificate.
+func radarHubUsesCAFile() (bool, error) {
+	deploy := &appsv1.Deployment{}
+	key := ctrlClient.ObjectKey{Namespace: catalog.DefaultNamespace, Name: radarHubAppName + "-hub"}
+	if err := k8sClient.Get(ctx, key, deploy); err != nil {
+		return false, err
+	}
+	for _, container := range deploy.Spec.Template.Spec.Containers {
+		for _, envVar := range container.Env {
+			if envVar.Name == "RADAR_HUB_OIDC_CA_FILE" {
+				return true, nil
+			}
+		}
+	}
+	return false, nil
+}
+
 // skipRadarHubOnExistingCluster skips the test when E2E_KUBECONFIG points it at
 // an existing cluster. The stand-ins would overwrite the cluster's own Cluster
 // API and Dex CRDs and its Secret tls-root-ca, which breaks a real NKP cluster.
@@ -390,6 +410,21 @@ var _ = Describe("radar-hub Tests", Label("radar-hub"), func() {
 			GinkgoWriter.Printf("Install applied, waiting for HelmRelease to become Ready\n")
 
 			expectRadarHubReady("")
+			Expect(radarHubUsesCAFile()).To(BeTrue(), "the Hub must trust the CA in tls-root-ca")
+		})
+
+		// NKP leaves ca.crt empty in tls-root-ca when its certificate is publicly
+		// trusted. The stand-in Dex is not publicly trusted, so the Hub cannot reach
+		// it here. The test covers what the Hub is given, not that it starts.
+		It("should not give the Hub an empty CA file", func() {
+			secret := &corev1.Secret{}
+			key := ctrlClient.ObjectKey{Namespace: catalog.DefaultNamespace, Name: "tls-root-ca"}
+			Expect(k8sClient.Get(ctx, key, secret)).To(Succeed())
+			secret.Data["ca.crt"] = []byte{}
+			Expect(k8sClient.Update(ctx, secret)).To(Succeed())
+
+			Eventually(radarHubUsesCAFile).
+				WithPolling(catalog.PollInterval).WithTimeout(3 * time.Minute).Should(BeFalse())
 		})
 	})
 

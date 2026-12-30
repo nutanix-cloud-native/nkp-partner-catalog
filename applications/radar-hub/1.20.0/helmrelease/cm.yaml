@@ -39,8 +39,6 @@ data:
         clientID: dex-controller-${releaseName}
         clientSecretGenerate: true
         callbackURL: https://${ingressAddress}/radar-hub/api/auth/oidc/callback
-        caBundleExistingSecret: tls-root-ca
-        caBundleExistingKey: ca.crt
         scopes: [email, profile, groups, offline_access]
         groupsClaim: groups
         # NKP's prefix for identity provider groups in Kubernetes RBAC.
