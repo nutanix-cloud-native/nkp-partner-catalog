@@ -10,4 +10,4 @@ data:
   name: Radar Hub
   dashboardLink: /radar-hub/
   docsLink: https://radarhq.io/docs/cloud/self-hosted
-  version: 1.18.2
+  version: 1.20.0
